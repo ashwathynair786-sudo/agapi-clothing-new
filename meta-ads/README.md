@@ -24,7 +24,7 @@ Open `_overview.jpg` to see all of them at once.
 | 17 pink saree | Dress for Every Celebration | |
 | 18 kesar anarkali | Tap to Shop. 25% Off Today. | |
 | 19 sage lehenga | Once It's Gone, It's Gone | ✓ (white box) |
-| 20 black kurta | 25% Off. While Stock Lasts. | |
+| 20 black kurta | 25% Off. While Stock Lasts. (1:1: While Stock Lasts / 25% Off) | |
 
 The text on the 9:16 ads sits above the bottom ~20% of the frame, so the Stories and Reels interface doesn't cover it.
 
