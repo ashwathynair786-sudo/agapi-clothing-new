@@ -18,3 +18,8 @@ Finished cards are in `output/`:
 - **Photos:** Three looks sit in arched frames: a large centre arch, with two side arches overlapping its lower corners.
 - **Fonts:** Cinzel for the headline and Tenor Sans for the small text.
 - **Output:** Render with `node promo-cards/render.js template-b.html`. The cards are saved as `output/celebration-edit-b_*.png`.
+
+## Option A in Marcellus
+Option A also comes in a second font pairing: Marcellus for the headline and Tenor Sans for the small text.
+- Render it with `node promo-cards/render.js template.html marcellus`.
+- The cards are saved as `output/celebration-edit-marcellus_*.png`.
