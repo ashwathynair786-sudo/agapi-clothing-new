@@ -12,6 +12,9 @@
 @font-face{font-family:Mono;src:url('fonts/IBMPlexMono-Regular.ttf')}
 @font-face{font-family:Marcellus;src:url('fonts/Marcellus.ttf')}
 @font-face{font-family:Tenor;src:url('fonts/TenorSans.ttf')}
+@font-face{font-family:Romana;font-weight:400;src:url('fonts/Romana-Regular.otf')}
+@font-face{font-family:Romana;font-weight:500;src:url('fonts/Romana-Medium.ttf')}
+@font-face{font-family:Romana;font-weight:700;src:url('fonts/Romana-Bold.otf')}
 :root{--green:#132519;--gold:#e1bc85;--ivory:#F6EEE3}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--green)}
@@ -37,6 +40,12 @@ body{background:var(--green)}
 .f-marcellus .head{font-family:Marcellus;font-size:82px;letter-spacing:.04em}
 .f-marcellus .code{font-family:Tenor;font-size:24px;letter-spacing:.22em}
 .f-marcellus .url{font-family:Tenor;font-size:20px;letter-spacing:.26em}
+/* font=romana: Romana throughout */
+.f-romana .top{font-family:Romana;font-weight:500;font-variation-settings:normal;font-size:22px;letter-spacing:.34em}
+.f-romana .head{font-family:Romana;font-weight:400;font-variation-settings:normal;font-size:80px;letter-spacing:.02em}
+.f-romana .code{font-family:Romana;font-weight:500;font-size:23px;letter-spacing:.2em}
+.f-romana .code b{font-weight:700}
+.f-romana .url{font-family:Romana;font-weight:400;font-size:20px;letter-spacing:.22em}
 </style></head>
 <body>
 <div class="card" id="card">

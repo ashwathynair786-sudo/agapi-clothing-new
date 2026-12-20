@@ -23,3 +23,8 @@ Finished cards are in `output/`:
 Option A also comes in a second font pairing: Marcellus for the headline and Tenor Sans for the small text.
 - Render it with `node promo-cards/render.js template.html marcellus`.
 - The cards are saved as `output/celebration-edit-marcellus_*.png`.
+
+## Option A in Romana
+Option A also comes in Romana, the brand font: Regular, Medium and Bold, supplied by the team.
+- Render it with `node promo-cards/render.js template.html romana`.
+- The cards are saved as `output/celebration-edit-romana_*.png`.
