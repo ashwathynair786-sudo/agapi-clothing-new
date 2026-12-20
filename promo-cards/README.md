@@ -12,3 +12,8 @@ Finished cards are in `output/`:
    - Photos are only ever trimmed at the sides. The top and bottom of a look are never cut.
 2. To change the wording, edit the text in the `.top`, `.head`, `.code` and `.url` elements.
 3. Run `node promo-cards/render.js` to re-render all four cards into `output/`.
+
+## Option B: light background with arches
+`template-b.html` is a second design: a cream background with green and gold accents, and two looks shown in arched frames.
+- Render it with `node promo-cards/render.js template-b.html`.
+- The cards are saved as `output/celebration-edit-b_*.png`.
