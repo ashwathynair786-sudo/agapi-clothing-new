@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!--
+  The Celebration Edit: promo card template.
+  Open with ?card=women&size=4x5 (sizes: 4x5 = 1080x1350, 9x16 = 1080x1920).
+  To make a new card, add an entry to CARDS below: three photos (hero first) and,
+  optionally, a horizontal focus (0-1) per photo if the outfit isn't centred.
+  Photos are only trimmed at the sides, never top or bottom.
+-->
+<style>
+@font-face{font-family:Bod;src:url('fonts/BodoniModa.ttf')}
+@font-face{font-family:Mono;src:url('fonts/IBMPlexMono-Regular.ttf')}
+:root{--green:#132519;--gold:#e1bc85;--ivory:#F6EEE3}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--green)}
+.card{position:relative;width:1080px;background:var(--green);overflow:hidden;color:var(--ivory)}
+.border{position:absolute;inset:26px;border:1.5px solid var(--gold);pointer-events:none}
+.border::after{content:'';position:absolute;inset:7px;border:.75px solid rgba(225,188,133,.55)}
+.top{position:absolute;left:0;right:0;text-align:center;display:flex;align-items:center;justify-content:center;gap:22px;
+  font-family:Bod;font-weight:600;font-variation-settings:'opsz' 11;font-size:24px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.top i{display:block;width:54px;height:1px;background:var(--gold);opacity:.8}
+.top span{padding-left:.32em}
+.head{position:absolute;left:0;right:0;text-align:center;font-family:Bod;font-weight:400;font-variation-settings:'opsz' 28;
+  font-size:84px;line-height:1;letter-spacing:.01em;color:var(--ivory)}
+.collage{position:absolute;left:48px;right:48px}
+.tile{position:absolute;overflow:hidden;box-shadow:0 0 0 1px rgba(225,188,133,.75)}
+.tile img{position:absolute;display:block}
+.code{position:absolute;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--green);
+  font-family:Mono;font-size:23px;letter-spacing:.2em;text-transform:uppercase;padding:15px 30px 15px 34px;white-space:nowrap}
+.code b{font-weight:400}
+.url{position:absolute;left:0;right:0;text-align:center;font-family:Mono;font-size:19px;letter-spacing:.24em;color:var(--gold);padding-left:.24em}
+</style></head>
+<body>
+<div class="card" id="card">
+  <div class="border"></div>
+  <div class="top" id="top"><i></i><span>The Celebration Edit</span><i></i></div>
+  <div class="head" id="head">25% OFF SITEWIDE</div>
+  <div class="collage" id="collage"></div>
+  <div class="code" id="code">Use code <b>WINTER25</b></div>
+  <div class="url" id="url">agapiclothing.com</div>
+</div>
+<script>
+const CARDS={
+  women:[ // hero, then two side photos. fx = horizontal focus of the outfit (0-1)
+    {src:'../Post 3.png', fx:.59},            // teal lehenga
+    {src:'../PK5 (1).avif', fx:.5},           // blush pink set
+    {src:'../4 (2).webp', fx:.52},            // soft yellow sharara
+  ],
+  men:[
+    {src:'../4.webp', fx:.5},                 // maroon silk kurta
+    {src:'../3 (1).webp', fx:.5},             // blue kurta
+    {src:'../4 (4).webp', fx:.5},             // black kurta
+  ],
+};
+// Layout per size: card height, y positions, tile aspect (width/height), gap
+const LAYOUT={
+  '4x5': {H:1350, top:84,  head:126, collage:250, aspect:.74, gap:18, code:1164, url:1262},
+  '9x16':{H:1920, top:280, head:324, collage:462, aspect:.62, gap:18, code:1566, url:1664},
+};
+const q=new URLSearchParams(location.search);
+const card=CARDS[q.get('card')||'women'], L=LAYOUT[q.get('size')||'4x5'];
+const el=id=>document.getElementById(id);
+el('card').style.height=L.H+'px';
+el('top').style.top=L.top+'px'; el('head').style.top=L.head+'px';
+el('code').style.top=L.code+'px'; el('url').style.top=L.url+'px';
+// hero on the left, two stacked tiles on the right, all the same aspect
+const W=1080-96, a=L.aspect, g=L.gap;
+const s=(W-g*(1+a))/3, hw=2*s+a*g, hh=hw/a, sh=s/a;
+el('collage').style.top=L.collage+'px'; el('collage').style.height=hh+'px';
+const boxes=[[0,0,hw,hh],[hw+g,0,s,sh],[hw+g,sh+g,s,sh]];
+window.ready=Promise.all(card.map((p,i)=>new Promise(res=>{
+  const [x,y,w,h]=boxes[i], t=document.createElement('div'); t.className='tile';
+  Object.assign(t.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  const img=new Image(); img.onload=()=>{ // fit height exactly, trim sides only
+    const sc=h/img.naturalHeight, iw=img.naturalWidth*sc;
+    let l=w/2-p.fx*iw; l=Math.min(0,Math.max(w-iw,l));
+    Object.assign(img.style,{height:h+'px',width:iw+'px',left:l+'px',top:'0'}); res();};
+  img.src=p.src; t.appendChild(img); el('collage').appendChild(t);
+})));
+</script>
+</body></html>
