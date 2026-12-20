@@ -13,7 +13,8 @@ Finished cards are in `output/`:
 2. To change the wording, edit the text in the `.top`, `.head`, `.code` and `.url` elements.
 3. Run `node promo-cards/render.js` to re-render all four cards into `output/`.
 
-## Option B: light background with arches
-`template-b.html` is a second design: a cream background with green and gold accents, and two looks shown in arched frames.
-- Render it with `node promo-cards/render.js template-b.html`.
-- The cards are saved as `output/celebration-edit-b_*.png`.
+## Option B: light background, three arches
+`template-b.html` is a second design. It has a cream background with green and gold accents.
+- **Photos:** Three looks sit in arched frames: a large centre arch, with two side arches overlapping its lower corners.
+- **Fonts:** Cinzel for the headline and Tenor Sans for the small text.
+- **Output:** Render with `node promo-cards/render.js template-b.html`. The cards are saved as `output/celebration-edit-b_*.png`.

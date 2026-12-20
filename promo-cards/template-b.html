@@ -1,14 +1,15 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <!--
-  The Celebration Edit: promo card, option B (light background, two arches).
+  The Celebration Edit: promo card, option B (light background, three arches).
   Open with ?card=women&size=4x5 (sizes: 4x5 = 1080x1350, 9x16 = 1080x1920).
-  Edit CARDS to change the two looks. fx = horizontal focus of the outfit (0-1).
-  Photos are only trimmed at the sides, never top or bottom.
+  Edit CARDS to change the looks: [left, centre (larger), right].
+  fx = horizontal focus of the outfit (0-1). Photos are only trimmed at the sides.
+  Fonts: Cinzel (headline) + Tenor Sans (small text).
 -->
 <style>
-@font-face{font-family:Bod;src:url('fonts/BodoniModa.ttf')}
-@font-face{font-family:Mono;src:url('fonts/IBMPlexMono-Regular.ttf')}
+@font-face{font-family:Cinzel;src:url('fonts/Cinzel.ttf')}
+@font-face{font-family:Tenor;src:url('fonts/TenorSans.ttf')}
 :root{--green:#132519;--gold:#e1bc85;--goldDeep:#a8834e;--cream:#F6F1E9}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--cream)}
@@ -16,57 +17,61 @@ body{background:var(--cream)}
 .band{position:absolute;left:0;right:0;height:14px;background:var(--green)}
 .band::after{content:'';position:absolute;left:0;right:0;height:3px;background:var(--gold)}
 .band.t{top:0}.band.t::after{bottom:-3px}.band.b{bottom:0}.band.b::after{top:-3px}
-.top{position:absolute;left:0;right:0;text-align:center;font-family:Bod;font-weight:600;font-variation-settings:'opsz' 11;
-  font-size:24px;letter-spacing:.34em;color:var(--goldDeep);text-transform:uppercase;padding-left:.34em}
-.head{position:absolute;left:0;right:0;text-align:center;font-family:Bod;font-weight:400;font-variation-settings:'opsz' 28;
-  font-size:86px;line-height:1;letter-spacing:.005em}
-.orn{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px}
-.orn i{display:block;width:70px;height:1px;background:var(--goldDeep)}
-.orn b{display:block;width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
+.top{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:20px;
+  font-family:Tenor;font-size:23px;letter-spacing:.38em;color:var(--goldDeep);text-transform:uppercase}
+.top span{padding-left:.38em}.top i{display:block;width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
+.head{position:absolute;left:0;right:0;text-align:center;font-family:Cinzel;font-weight:500;font-size:118px;line-height:1;letter-spacing:.02em}
+.sub{position:absolute;left:0;right:0;text-align:center;font-family:Cinzel;font-weight:500;font-size:34px;letter-spacing:.52em;padding-left:.52em}
 .arch{position:absolute;overflow:hidden}
 .arch img{position:absolute;display:block}
-.frame{position:absolute;border:1.5px solid var(--goldDeep);opacity:.75;pointer-events:none}
+.frame{position:absolute;border:1.5px solid var(--goldDeep);opacity:.7;pointer-events:none}
 .code{position:absolute;left:50%;transform:translateX(-50%);background:var(--green);color:var(--gold);
-  font-family:Mono;font-size:23px;letter-spacing:.2em;text-transform:uppercase;padding:15px 30px 15px 34px;white-space:nowrap}
+  font-family:Tenor;font-size:24px;letter-spacing:.22em;text-transform:uppercase;padding:16px 32px 16px 37px;white-space:nowrap}
 .code b{font-weight:400;color:#F6EEE3}
-.url{position:absolute;left:0;right:0;text-align:center;font-family:Mono;font-size:19px;letter-spacing:.24em;color:var(--green);padding-left:.24em;opacity:.85}
+.url{position:absolute;left:0;right:0;text-align:center;font-family:Tenor;font-size:20px;letter-spacing:.26em;color:var(--green);padding-left:.26em;opacity:.85}
 </style></head>
 <body>
 <div class="card" id="card">
   <div class="band t"></div><div class="band b"></div>
-  <div class="top" id="top">The Celebration Edit</div>
-  <div class="head" id="head">25% OFF SITEWIDE</div>
-  <div class="orn" id="orn"><i></i><b></b><i></i></div>
+  <div class="top" id="top"><i></i><span>The Celebration Edit</span><i></i></div>
+  <div class="head" id="head">25% OFF</div>
+  <div class="sub" id="sub">SITEWIDE</div>
   <div id="arches"></div>
   <div class="code" id="code">Use code <b>WINTER25</b></div>
   <div class="url" id="url">agapiclothing.com</div>
 </div>
 <script>
-const CARDS={
-  women:[{src:'../Post 3.png', fx:.595},     // teal lehenga
-         {src:'../4 (2).webp', fx:.52}],   // soft yellow sharara
-  men:  [{src:'../4.webp', fx:.5},         // maroon silk kurta
-         {src:'../3 (1).webp', fx:.5}],    // blue kurta
+const CARDS={ // [left, centre, right]
+  women:[{src:'../Post 3.png', fx:.595},    // teal lehenga
+         {src:'../PK5 (1).avif', fx:.5},    // blush pink set
+         {src:'../4 (2).webp', fx:.52}],    // soft yellow sharara
+  men:  [{src:'../3 (1).webp', fx:.5},      // blue kurta
+         {src:'../4.webp', fx:.5},          // maroon silk kurta
+         {src:'../4 (4).webp', fx:.5}],     // black kurta
 };
 const LAYOUT={
-  '4x5': {H:1350, top:104, head:144, orn:246, arch:290, aspect:.645, code:1084, url:1176},
-  '9x16':{H:1920, top:384, head:424, orn:526, arch:570, aspect:.645, code:1364, url:1456},
+  '4x5': {H:1350, top:74,  head:108, sub:238, arch:300, code:1140, url:1226},
+  '9x16':{H:1920, top:336, head:370, sub:500, arch:562, code:1402, url:1488},
 };
 const q=new URLSearchParams(location.search);
 const card=CARDS[q.get('card')||'women'], L=LAYOUT[q.get('size')||'4x5'];
 const el=id=>document.getElementById(id);
 el('card').style.height=L.H+'px';
-for(const k of ['top','head','orn','code','url']) el(k).style.top=L[k]+'px';
-const M=56, G=28, w=(1080-2*M-G)/2, h=w/L.aspect, inset=10;
+for(const k of ['top','head','sub','code','url']) el(k).style.top=L[k]+'px';
+const M=36, OV=34, A=.62, SW=300, CW=1080-2*M-2*SW+2*OV, CH=CW/A, SH=SW/A, base=L.arch+CH, inset=8;
+// centre arch first (behind), side arches drawn on top, overlapping its lower corners by OV
+const boxes=[[M,base-SH,SW,SH],[M+SW-OV,L.arch,CW,CH],[1080-M-SW,base-SH,SW,SH]];
 window.ready=Promise.all(card.map((p,i)=>new Promise(res=>{
-  const x=M+i*(w+G), y=L.arch, r=`${w/2}px ${w/2}px 0 0`;
+  const [x,y,w,h]=boxes[i], bw=w-2*inset, bh=h-inset;
   const a=document.createElement('div'); a.className='arch';
-  Object.assign(a.style,{left:x+inset+'px',top:y+inset+'px',width:w-2*inset+'px',height:h-inset+'px',borderRadius:`${(w-2*inset)/2}px ${(w-2*inset)/2}px 0 0`});
+  Object.assign(a.style,{left:x+inset+'px',top:y+inset+'px',width:bw+'px',height:bh+'px',borderRadius:`${bw/2}px ${bw/2}px 0 0`});
   const f=document.createElement('div'); f.className='frame';
-  Object.assign(f.style,{left:x+'px',top:y+'px',width:w+'px',height:h+inset+'px',borderRadius:r});
-  const img=new Image(); img.onload=()=>{const bw=w-2*inset,bh=h-inset,sc=bh/img.naturalHeight,iw=img.naturalWidth*sc;
+  Object.assign(f.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',borderRadius:`${w/2}px ${w/2}px 0 0`});
+  const img=new Image(); img.onload=()=>{const sc=bh/img.naturalHeight,iw=img.naturalWidth*sc;
     let l=bw/2-p.fx*iw; l=Math.min(0,Math.max(bw-iw,l));
     Object.assign(img.style,{height:bh+'px',width:iw+'px',left:l+'px',top:'0'}); res();};
+  if(i!==1){a.style.zIndex=2;f.style.zIndex=3;const ring=document.createElement('div');
+    Object.assign(ring.style,{position:'absolute',zIndex:1,left:x-8+'px',top:y-8+'px',width:w+16+'px',height:h+8+'px',background:'var(--cream)',borderRadius:`${w/2+8}px ${w/2+8}px 0 0`});el('arches').append(ring);}
   img.src=p.src; a.appendChild(img); el('arches').append(a,f);
 })));
 </script>
