@@ -31,14 +31,15 @@
 .d .btn{font-size:17px;padding:18px 46px 18px 50px;margin-top:28px}
 /* mobile */
 .m{width:1334px;height:2000px}
-.m .tx{left:0;right:0;bottom:120px}
+.m .tx{left:0;right:0;bottom:78px}
 .grad{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
 .dgrad{position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.42) 0%,rgba(0,0,0,.3) 32%,rgba(0,0,0,0) 55%)}
-.m .eb{font-size:30px;margin-bottom:18px}
-.m .big{font-size:112px;white-space:nowrap}
-.m .orn{margin:24px 0 20px}.m .orn i{width:80px}.m .orn b{width:10px;height:10px}
+.m .eb{font-size:28px;margin-bottom:16px}
+.m .big{font-size:142px}
+.m .every{font-size:36px;margin-top:12px}
+.m .orn{margin:22px 0 18px}.m .orn i{width:80px}.m .orn b{width:10px;height:10px}
 .m .code{font-size:28px}
-.m .btn{font-size:24px;padding:22px 58px 22px 63px;margin-top:26px}
+.m .btn{font-size:24px;padding:20px 56px 20px 61px;margin-top:24px}
 </style></head><body>
 <div id="root"></div>
 <script>
@@ -46,6 +47,6 @@ const v=new URLSearchParams(location.search).get('v')||'desktop';
 const code='Use code <b>WINTER25</b>', orn='<div class="orn"><i></i><b></b><i></i></div>';
 document.getElementById('root').innerHTML = v==='desktop'
  ? `<div class="b d"><img src="desktop-src.webp"><div class="dgrad"></div><div class="tx"><div class="eb">The Celebration Edit</div><div class="big">25% OFF</div><div class="every">EVERYTHING</div>${orn}<div class="code">${code}</div><div class="btn">Shop Now</div></div></div>`
- : `<div class="b m"><img src="mobile-src.jpg"><img class="grad" src="gradient.png"><div class="tx"><div class="eb">The Celebration Edit</div><div class="big">25% OFF EVERYTHING</div>${orn}<div class="code">${code}</div><div class="btn">Shop Now</div></div></div>`;
+ : `<div class="b m"><img src="mobile-src.jpg"><img class="grad" src="gradient.png"><div class="tx"><div class="eb">The Celebration Edit</div><div class="big">25% OFF</div><div class="every">EVERYTHING</div>${orn}<div class="code">${code}</div><div class="btn">Shop Now</div></div></div>`;
 window.ready=Promise.all([...document.images].map(i=>i.decode()));
 </script></body></html>
