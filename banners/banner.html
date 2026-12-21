@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Celebration Edit banners. ?v=desktop (2000x678) or ?v=mobile (1334x2000). -->
+<style>
+@font-face{font-family:Romana;font-weight:400;src:url('../promo-cards/fonts/Romana-Regular.otf')}
+@font-face{font-family:Romana;font-weight:500;src:url('../promo-cards/fonts/Romana-Medium.ttf')}
+@font-face{font-family:Romana;font-weight:700;src:url('../promo-cards/fonts/Romana-Bold.otf')}
+:root{--green:#132519;--gold:#e1bc85;--goldDeep:#8c6a3a;--ivory:#F6EEE3}
+*{margin:0;padding:0;box-sizing:border-box}
+.b{position:relative;overflow:hidden}
+.b>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tx{position:absolute;text-align:center;color:var(--green);display:flex;flex-direction:column;align-items:center}
+.eb{font-family:Romana;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--green);padding-left:.34em}
+.big{font-family:Romana;font-weight:400;line-height:1;letter-spacing:.01em}
+.every{font-family:Romana;font-weight:500;letter-spacing:.48em;padding-left:.48em}
+.orn{display:flex;align-items:center;gap:12px}
+.orn i{display:block;height:1px;background:var(--goldDeep);opacity:.7}
+.orn b{display:block;transform:rotate(45deg);background:var(--gold)}
+.code{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.code b{font-weight:700}
+.btn{font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;background:var(--green);color:var(--ivory);
+  border:1px solid var(--green);box-shadow:inset 0 0 0 1px rgba(225,188,133,.0)}
+/* desktop */
+.d{width:2000px;height:678px}
+.d .tx{left:1090px;right:70px;top:50%;transform:translateY(-50%)}
+.d .eb{font-size:22px;margin-bottom:18px}
+.d .big{font-size:120px}
+.d .every{font-size:30px;margin-top:14px}
+.d .orn{margin:26px 0 22px}.d .orn i{width:64px}.d .orn b{width:8px;height:8px}
+.d .code{font-size:21px}
+.d .btn{font-size:17px;padding:18px 46px 18px 50px;margin-top:28px}
+/* mobile */
+.m{width:1334px;height:2000px}
+.m .tx{left:0;right:0;top:90px}
+.m .eb{font-size:30px;margin-bottom:18px}
+.m .big{font-size:112px;white-space:nowrap}
+.m .orn{margin:24px 0 20px}.m .orn i{width:80px}.m .orn b{width:10px;height:10px}
+.m .code{font-size:28px}
+.m .btn{font-size:24px;padding:22px 58px 22px 63px;margin-top:26px}
+</style></head><body>
+<div id="root"></div>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'desktop';
+const code='Use code <b>WINTER25</b>', orn='<div class="orn"><i></i><b></b><i></i></div>';
+document.getElementById('root').innerHTML = v==='desktop'
+ ? `<div class="b d"><img src="desktop-src.webp"><div class="tx"><div class="eb">The Celebration Edit</div><div class="big">25% OFF</div><div class="every">EVERYTHING</div>${orn}<div class="code">${code}</div><div class="btn">Shop Now</div></div></div>`
+ : `<div class="b m"><img src="mobile-src.jpg"><div class="tx"><div class="eb">The Celebration Edit</div><div class="big">25% OFF EVERYTHING</div>${orn}<div class="code">${code}</div><div class="btn">Shop Now</div></div></div>`;
+window.ready=Promise.all([...document.images].map(i=>i.decode()));
+</script></body></html>
