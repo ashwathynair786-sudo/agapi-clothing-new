@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Tenor;src:url(fonts/TenorSans.ttf)}
+body{margin:0;width:1600px;font-family:Tenor;background:#F6F1E9}
+.hd{padding:56px 70px 30px;color:#132519;letter-spacing:.3em;font-size:15px;text-transform:uppercase}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cell{height:470px;display:flex;align-items:center;justify-content:center;position:relative}
+.cell iframe{border:0;width:760px;height:430px;background:transparent}
+.g{background:#132519}.c{background:#F6F1E9}
+.lab{position:absolute;left:28px;top:22px;font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+.g .lab{color:#e1bc85}.c .lab{color:#132519}
+</style></head><body><div class="hd">AGAPI Clothing · The Noor Edit · Typography options</div>
+<div id="r"></div><script>
+const N=['Romana classic','Cormorant script','Cinzel line','Bodoni modern'];let h='';
+N.forEach((n,i)=>{const v=i+1;h+=`<div class="row"><div class="cell g"><span class="lab">0${v} · ${n}</span><img data-v="${v}" data-c="gold"></div><div class="cell c"><span class="lab">0${v} · ${n}</span><img data-v="${v}" data-c="green"></div></div>`});
+document.getElementById('r').innerHTML=h;
+const NM={1:'romana-classic',2:'cormorant-script',3:'cinzel-line',4:'bodoni-modern'};
+document.querySelectorAll('img').forEach(im=>{im.src=`output/noor-edit_${im.dataset.v}-${NM[im.dataset.v]}_${im.dataset.c}.png`;im.style.maxWidth='680px';im.style.maxHeight='400px'});
+</script></body></html>
