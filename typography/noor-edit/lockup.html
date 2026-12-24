@@ -36,6 +36,36 @@ svg.s{fill:var(--c2);display:block}
 .l4 .noor{font-family:Bodoni;font-variation-settings:'opsz' 28;font-weight:400;font-size:220px;line-height:.92;letter-spacing:.08em;padding-left:.08em;position:relative}
 .l4 .noor .s{position:absolute;width:46px;height:46px;right:-.06em;top:-.02em}
 .l4 .edit{font-family:Bodoni;font-variation-settings:'opsz' 11;font-weight:500;font-size:30px;letter-spacing:1.05em;padding-left:1.05em;margin-top:14px}
+@font-face{font-family:Italiana;src:url(fonts/Italiana.ttf)}
+@font-face{font-family:Playfair;src:url(fonts/Playfair.ttf);font-weight:400 900}
+@font-face{font-family:Gilda;src:url(fonts/GildaDisplay-Regular.ttf)}
+@font-face{font-family:Instr;src:url(fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:Marc;src:url(fonts/Marcellus.ttf)}
+@font-face{font-family:Josefin;src:url(fonts/Josefin.ttf);font-weight:100 700}
+/* 5 Italiana fashion */
+.l5 .noor{font-family:Italiana;font-size:200px;letter-spacing:.32em;padding-left:.32em;line-height:1}
+.l5 .row{display:flex;align-items:center;gap:34px;font-family:Josefin;font-weight:300;font-size:26px;letter-spacing:.5em;text-transform:uppercase;margin-top:6px;padding-left:.5em}
+.l5 .row .s{margin-right:.5em}
+.l5 .row .s{width:20px;height:20px}
+/* 6 arch frame */
+.l6 .arch{position:relative;width:400px;height:440px;padding-top:30px;box-sizing:border-box;border:1.5px solid var(--c2);border-radius:210px 210px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.l6 .arch:after{content:'';position:absolute;inset:14px;border:1px solid var(--c2);border-radius:196px 196px 0 0;opacity:.55}
+.l6 .s{width:30px;height:30px;margin-bottom:26px}
+.l6 .the{font-family:CormI;font-size:52px;line-height:1}
+.l6 .noor{font-family:Playfair;font-weight:400;font-size:132px;line-height:1.05;letter-spacing:.02em}
+.l6 .edit{text-transform:uppercase;font-family:Josefin;font-weight:400;font-size:24px;letter-spacing:.6em;padding-left:.6em;margin-top:22px}
+/* 7 Instrument inline */
+.l7 .line{font-family:Instr;font-size:170px;line-height:1;white-space:nowrap;letter-spacing:-.01em}
+.l7 .line em{font-family:CormI;font-weight:400;font-size:.9em;margin:0 .06em}
+.l7 .line .oo{position:relative;display:inline-block}
+.l7 .line .oo .s{position:absolute;width:34px;height:34px;left:50%;top:-.02em;transform:translateX(-50%)}
+.l7 .tag{font-family:Josefin;font-weight:300;font-size:22px;letter-spacing:.62em;padding-left:.62em;text-transform:uppercase;margin-top:20px}
+/* 8 Marcellus sunrise */
+.l8 .sun{width:420px;height:120px;display:block;margin-bottom:-8px}
+.l8 .sun line{stroke:var(--c2);stroke-width:1.6}
+.l8 .noor{font-family:Marc;font-size:170px;letter-spacing:.22em;padding-left:.22em;line-height:1}
+.l8 .rule{width:520px;height:1.5px;background:var(--c2);margin:18px 0 18px}
+.l8 .edit{text-transform:uppercase;font-family:Marc;font-size:30px;letter-spacing:.7em;padding-left:.7em}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="star" viewBox="0 0 100 100"><path d="M50 0 C53 34 66 47 100 50 C66 53 53 66 50 100 C47 66 34 53 0 50 C34 47 47 34 50 0Z"/></symbol></defs></svg>
 <div id="root"></div>
@@ -46,6 +76,10 @@ document.body.style.setProperty('--c2',p.get('c2')||p.get('c')||'#e1bc85');
 const S='<svg class="s %" viewBox="0 0 100 100"><use href="#star"/></svg>';
 const st=(c='')=>S.replace('%',c);
 const T={
+'5':`<div class="w l5"><div class="noor">NOOR</div><div class="row"><span>The</span>${st()}<span>Edit</span></div></div>`,
+'6':`<div class="w l6"><div class="arch">${st()}<div class="the">the</div><div class="noor">Noor</div><div class="edit">Edit</div></div></div>`,
+'7':`<div class="w l7"><div class="line"><em>The</em> N<span class="oo">oo${st()}</span>r <em>Edit</em></div><div class="tag">Agapi Clothing</div></div>`,
+'8':`<div class="w l8"><svg class="sun" viewBox="0 0 420 120"><line x1="267.9555495773441" y1="104.47085729384875" x2="316.25184089179754" y2="91.52990503872272"/><line x1="261.9615242270663" y1="90.0" x2="289.6743371481684" y2="74.0"/><line x1="252.42640687119285" y1="77.57359312880715" x2="287.78174593052023" y2="42.218254069479784"/><line x1="240.0" y1="68.03847577293368" x2="256.0" y2="40.32566285183165"/><line x1="225.52914270615125" y1="62.0444504226559" x2="238.47009496127728" y2="13.748159108202486"/><line x1="210.0" y1="60.0" x2="210.0" y2="28.0"/><line x1="194.47085729384875" y1="62.0444504226559" x2="181.52990503872272" y2="13.748159108202486"/><line x1="180.0" y1="68.03847577293368" x2="164.00000000000003" y2="40.32566285183164"/><line x1="167.57359312880715" y1="77.57359312880715" x2="132.21825406947977" y2="42.21825406947977"/><line x1="158.03847577293368" y1="90.0" x2="130.32566285183162" y2="74.0"/><line x1="152.0444504226559" y1="104.47085729384874" x2="103.7481591082025" y2="91.52990503872269"/></svg><div class="noor">NOOR</div><div class="rule"></div><div class="edit">The Edit</div></div>`,
 '1':`<div class="w l1">${st()}<div class="the">The</div><div class="noor">Noor</div><div class="row"><i></i><div class="edit">Edit</div><i></i></div></div>`,
 '2':`<div class="w l2"><div class="noor">Noor</div><div class="row">The ${st()} Edit</div></div>`,
 '3':`<div class="w l3"><div class="line"><span class="sm">The</span>${st()}NOOR${st('s2')}<span class="sm">Edit</span></div><div class="ul"><i></i><b></b><i></i></div></div>`,

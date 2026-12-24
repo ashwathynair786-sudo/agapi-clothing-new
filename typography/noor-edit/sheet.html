@@ -10,9 +10,9 @@ body{margin:0;width:1600px;font-family:Tenor;background:#F6F1E9}
 .g .lab{color:#e1bc85}.c .lab{color:#132519}
 </style></head><body><div class="hd">AGAPI Clothing · The Noor Edit · Typography options</div>
 <div id="r"></div><script>
-const N=['Romana classic','Cormorant script','Cinzel line','Bodoni modern'];let h='';
-N.forEach((n,i)=>{const v=i+1;h+=`<div class="row"><div class="cell g"><span class="lab">0${v} · ${n}</span><img data-v="${v}" data-c="gold"></div><div class="cell c"><span class="lab">0${v} · ${n}</span><img data-v="${v}" data-c="green"></div></div>`});
+const ALL=['Romana classic','Cormorant script','Cinzel line','Bodoni modern','Italiana fashion','Playfair arch','Instrument inline','Marcellus sunrise'];const off=new URLSearchParams(location.search).get('set')==='2'?4:0;const N=ALL.slice(off,off+4);let h='';
+N.forEach((n,i)=>{const v=i+1+off;h+=`<div class="row"><div class="cell g"><span class="lab">0${v} · ${n}</span><img data-v="${v}" data-c="gold"></div><div class="cell c"><span class="lab">0${v} · ${n}</span><img data-v="${v}" data-c="green"></div></div>`});
 document.getElementById('r').innerHTML=h;
-const NM={1:'romana-classic',2:'cormorant-script',3:'cinzel-line',4:'bodoni-modern'};
+const NM={1:'romana-classic',2:'cormorant-script',3:'cinzel-line',4:'bodoni-modern',5:'italiana-fashion',6:'playfair-arch',7:'instrument-inline',8:'marcellus-sunrise'};
 document.querySelectorAll('img').forEach(im=>{im.src=`output/noor-edit_${im.dataset.v}-${NM[im.dataset.v]}_${im.dataset.c}.png`;im.style.maxWidth='680px';im.style.maxHeight='400px'});
 </script></body></html>
